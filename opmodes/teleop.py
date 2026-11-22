@@ -60,10 +60,5 @@ class DriverControl(OpMode):
 
         # reset the field-centric heading on left bumper press
         self._joystick.left_bumper().on_true(
-            self.drivetrain.run(self._seed_field_centric).named(
-                "Reset Field Centric Heading"
-            )
+            self.drivetrain.reset_field_centric_heading()
         )
-
-    async def _seed_field_centric(self) -> None:
-        self.drivetrain.seed_field_centric()

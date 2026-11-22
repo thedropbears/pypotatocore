@@ -2,7 +2,7 @@ import math
 from collections.abc import Callable
 from typing import overload
 
-from commands3 import DEFAULT_PRIORITY, Command, Mechanism
+from commands3 import DEFAULT_PRIORITY, Command, Mechanism, requires_self
 from commands3.sysid import SysIdRoutine
 from phoenix6 import AlertableCollection, SignalLogger, swerve, units, utils
 from wpilib import Alliance, MatchState, Notifier, RobotController, RobotState
@@ -269,6 +269,17 @@ class CommandSwerveDrivetrain(Mechanism, TunerSwerveDrivetrain):
             .with_priority(priority)
             .named(name)
         )
+
+    @requires_self()
+    async def reset_field_centric_heading(
+        self, rotation: Rotation2d = Rotation2d()
+    ) -> None:
+        """
+        Resets the field-centric heading to the specified rotation.
+
+        :param rotation: Rotation to reset the field-centric heading to
+        """
+        self.seed_field_centric(rotation)
 
     def sys_id_quasistatic(self, direction: SysIdRoutine.Direction) -> Command:
         """
