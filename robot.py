@@ -29,7 +29,7 @@ class MyRobot(MagicRobot):
 
         self.field = Field2d()
 
-        self.servo_hub = ServoHub(CANPort.CAN_D0, 2)
+        self.servo_hub = ServoHub(CANPort.CAN_S1, 3)
 
         self.port_vision_name = "port_turret"
         self.port_vision_turret_pos = Translation3d(0.161, 0.169, 0.401)
