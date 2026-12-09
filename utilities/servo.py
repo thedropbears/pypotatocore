@@ -33,6 +33,7 @@ class TurretCalibration:
     # Further limit to the servo's travel.
     encoder_at_min_limit: Rotation2d
     encoder_at_max_limit: Rotation2d
+    encoder_inverted: bool
 
 
 class ServoTurret:
@@ -53,6 +54,7 @@ class ServoTurret:
         self.encoder = wpilib.DutyCycleEncoder(encoder_channel, math.tau, 0.0)
         configure_through_bore_encoder(self.encoder)
         self.turret_calibration = turret_calibration
+        self.encoder.set_inverted(turret_calibration.encoder_inverted)
 
         # Servo geometry as turret angles: a straight line through the neutral point.
         self.neutral_angle = (
