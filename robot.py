@@ -31,9 +31,9 @@ class MyRobot(MagicRobot):
 
         self.servo_hub = ServoHub(CANPort.CAN_S1, 3)
 
-        self.port_vision_name = "port_turret"
-        self.port_vision_turret_pos = Translation3d(0.161, 0.169, 0.401)
-        self.port_vision_turret_rot = Rotation2d()
+        self.port_vision_name = "ardu_cam"
+        self.port_vision_turret_pos = Translation3d(0.467/2, -0.467/4, 0.158)
+        self.port_vision_turret_rot = Rotation2d(0)
         self.port_vision_camera_offset = Translation3d(0.027501, 0, 0.026724)
         self.port_vision_camera_pitch = math.radians(-5.0)
         self.port_vision_turret = ServoTurret(
@@ -41,11 +41,12 @@ class MyRobot(MagicRobot):
             ServoCalibration(500, 1500, 2500, 55.0 / 60.0 * math.tau),
             DioChannel.PORT_VISION_ENCODER,
             TurretCalibration(
-                encoder_at_forward=Rotation2d(2.055),
-                encoder_at_center_pulse=Rotation2d(1.928),
-                encoder_at_max_pulse=Rotation2d(3.960),
-                encoder_at_min_limit=Rotation2d(0.952),
-                encoder_at_max_limit=Rotation2d(3.482),
+                encoder_at_forward=Rotation2d(0.866),
+                encoder_at_center_pulse=Rotation2d(0.804),
+                encoder_at_max_pulse=Rotation2d(-0.608),
+                encoder_at_min_limit=Rotation2d(0.25),
+                encoder_at_max_limit=Rotation2d(1.55),
+                encoder_inverted=False
             ),
         )
 
