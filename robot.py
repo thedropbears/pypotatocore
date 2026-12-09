@@ -85,6 +85,15 @@ class MyRobot(MagicRobot):
         else:
             self.chassis.drive_field(drive_x, drive_y, drive_z)
 
+    def utility_periodic(self) -> None:
+
+        if self.gamepad.get_left_stick_button():
+            self.port_vision.zero_servo_()
+        elif self.gamepad.get_right_stick_button():
+            self.port_vision.full_range_servo_()
+
+        self.port_vision.execute()
+
     def simulation_init(self) -> None:
         from simulation.vision import VisionSim
         self.vision_sim = VisionSim([self.port_vision])
