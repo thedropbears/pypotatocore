@@ -123,7 +123,7 @@ class VisualLocalizer(HasPerLoopCache):
     def relative_bearing_to_best_cluster(self) -> float:
         tags = self.get_visible_tags()
         if len(tags) == 0:
-            return 0.0
+            return self.turret.rotation().radians()
         relative_bearings = sorted(tag.relative_bearing for tag in tags)
         for offset in range(len(relative_bearings) - 1, 0, -1):
             bearing_pairs = zip(relative_bearings, relative_bearings[offset:])
