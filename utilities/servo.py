@@ -61,11 +61,14 @@ class ServoTurret:
             turret_calibration.encoder_at_center_pulse
             - turret_calibration.encoder_at_forward
         ).radians()
-        measured_travel = (
+        # Signed: negative when a higher pulse turns the turret clockwise.
+        # Rotation2d wraps the difference the short way round, so this assumes
+        # center_us to max_us moves the turret less than half a turn.
+        self.measured_travel = (
             turret_calibration.encoder_at_max_pulse
             - turret_calibration.encoder_at_center_pulse
-        ).radians() % math.tau
-        self.rad_per_us = measured_travel / (
+        ).radians()
+        self.rad_per_us = self.measured_travel / (
             servo_calibration.max_us - servo_calibration.center_us
         )
 
