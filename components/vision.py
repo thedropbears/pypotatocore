@@ -181,7 +181,7 @@ class VisualLocalizer(HasPerLoopCache):
 
     @feedback
     def get_raw_encoder_rotation(self) -> Rotation2d:
-        # The encoder has been set up to return values in the interval [0, 2pi]
+        # The encoder has been set up to return values in the interval [-pi, pi]
         return self.turret.raw_encoder_reading_()
 
     def camera_connected(self) -> bool:
